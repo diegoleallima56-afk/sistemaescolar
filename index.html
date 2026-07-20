@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Aluno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Cadastro de Aluno</h1>
+        <form id="studentForm">
+            <fieldset>
+                <legend>Dados Pessoais</legend>
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Endereço</legend>
+                <label for="cep">CEP:</label>
+                <input type="text" id="cep" name="cep" required placeholder="00000-000">
+
+                <label for="logradouro">Logradouro:</label>
+                <input type="text" id="logradouro" name="logradouro" readonly>
+
+                <label for="bairro">Bairro:</label>
+                <input type="text" id="bairro" name="bairro" readonly>
+
+                <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" name="cidade" readonly>
+
+                <label for="estado">Estado:</label>
+                <input type="text" id="estado" name="estado" readonly>
+            </fieldset>
+
+            <fieldset>
+                <legend>Foto 3x4</legend>
+                <div class="camera-container">
+                    <video id="video" width="320" height="240" autoplay playsinline></video>
+                    <button type="button" id="snap" class="button">Tirar Foto</button>
+                    <canvas id="canvas" width="320" height="240"></canvas>
+                </div>
+                <label for="foto-upload">Ou envie um arquivo:</label>
+                <input type="file" id="foto-upload" name="foto-upload" accept="image/*">
+            </fieldset>
+
+            <fieldset>
+                <legend>Notas</legend>
+                <div id="materias-container"></div>
+            </fieldset>
+
+            <button type="submit" class="button">Gerar Boletim</button>
+        </form>
+
+        <div id="boletim-container" class="hidden">
+            <!-- O boletim será gerado aqui -->
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
